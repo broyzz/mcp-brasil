@@ -43,3 +43,9 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **Só os campos devolvidos ao modelo são guardados.** Os nomes de sócios não vão para o disco.
 - **"Não encontrado" e falhas não são guardados.** O dado pode passar a existir, e uma falha não pode durar 30 dias.
 - **Problema no arquivo de cache não derruba a consulta.** Ele gera um aviso no log e a API é chamada.
+
+## T7: instalação
+
+- **`uv run --directory` em vez de caminho para o Python.** O uv cria o ambiente sozinho na primeira execução, e o comando é o mesmo nos dois programas.
+- **Configuração do projeto versionada** (`.mcp.json` e `.vscode/mcp.json`), para quem clonar já ter as ferramentas.
+- **Como foi testado em 26/12/2026:** no Claude Code 2.1.358 as 4 ferramentas apareceram e uma pergunta real usou `buscar_banco`. No VS Code 1.120.0, o comando `--add-mcp` gravou a configuração correta em um perfil separado, mas a tela do chat não foi aberta.

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "mcp-brasil": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${workspaceFolder}", "python", "-m", "mcp_brasil.main"]
+    }
+  }
+}
