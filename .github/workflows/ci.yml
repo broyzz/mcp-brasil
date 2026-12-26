@@ -1,8 +1,14 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   qualidade:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

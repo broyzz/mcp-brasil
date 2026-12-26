@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Servidor MCP para consultar CNPJ, CEP, bancos e feriados brasileiros na BrasilAPI"
 readme = "README.md"
 requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Bruno Oliveira Marques" }]
 keywords = ["mcp", "brasil", "brasilapi", "cnpj", "cep", "bancos", "feriados"]
 classifiers = [

@@ -1,6 +1,6 @@
 # Decisões
 
-Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
+O que foi decidido em cada tarefa, o motivo e, quando houve, a alternativa descartada.
 
 ## T1: exemplo de tool calling
 
@@ -63,4 +63,9 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 
 - **Nome `mcp-brasil-consultas`.** Em 26/12/2026, `mcp-brasil` já pertencia a outro projeto no PyPI, e este nome estava livre. O módulo Python continua `mcp_brasil`: o `uvx` isola cada pacote, mas instalar os dois projetos no mesmo ambiente daria conflito.
 - **O pacote fonte leva só a pasta `src`.** O padrão da ferramenta incluiria arquivos locais que não estão no Git.
-- **Sem licença definida.** Escolher a licença cabe ao autor e deve ser feito antes de publicar.
+- **Licença MIT.** É curta, conhecida e permite usar, alterar e distribuir o código, mantendo o aviso de autoria.
+
+## Repositório público
+
+- **Instalação direto do GitHub com `uvx --from git+...`.** Quem visita o repositório testa com um comando, sem clonar e sem depender do PyPI.
+- **CI no Linux e no Windows.** O projeto é desenvolvido no Windows, e quem instala pode usar outro sistema.

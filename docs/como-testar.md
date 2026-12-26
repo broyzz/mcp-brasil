@@ -82,7 +82,7 @@ Para trocar o modelo, mude `GEMINI_MODEL` no `.env`.
 uv build
 ```
 
-**Esperado:** a pasta `dist` recebe um arquivo `.whl` e um `.tar.gz`. Nada é publicado. O README mostra como instalar a partir do `.whl`.
+**Esperado:** a pasta `dist` recebe um arquivo `.whl` e um `.tar.gz`. Nada é publicado.
 
 ## Se algo der errado
 

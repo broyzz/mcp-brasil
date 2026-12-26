@@ -1,6 +1,43 @@
 # MCP Brasil
 
-Servidor MCP que permite a assistentes de IA, como Claude Code e VS Code, consultar CNPJ, CEP, bancos e feriados nacionais.
+[![CI](https://github.com/broyzz/mcp-brasil/actions/workflows/ci.yml/badge.svg)](https://github.com/broyzz/mcp-brasil/actions/workflows/ci.yml)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](pyproject.toml)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
+
+Servidor [MCP](https://modelcontextprotocol.io/) em Python que permite a assistentes de IA, como Claude Code e VS Code, consultar CNPJ, CEP, bancos e feriados nacionais.
+
+> **In English:** an MCP server that gives AI assistants reliable access to Brazilian public data (companies, postal codes, banks and holidays), with input validation, retries, rate limiting, on-disk caching and personal data filtering. Typed Python, with tests that run offline.
+
+## Exemplo
+
+Você pergunta ao assistente: *"Qual é a razão social do CNPJ 00.000.000/0001-91?"*. Ele chama `consultar_cnpj` e recebe:
+
+```json
+{
+  "encontrado": true,
+  "mensagem": "Empresa encontrada.",
+  "dados": {
+    "cnpj": "00.000.000/0001-91",
+    "razao_social": "BANCO DO BRASIL SA",
+    "situacao": "ATIVA",
+    "atividade_principal": "Bancos múltiplos, com carteira comercial",
+    "cidade": "BRASILIA",
+    "estado": "DF"
+  }
+}
+```
+
+Se o número tiver um erro de digitação, como `00.000.000/0001-92`, o servidor percebe pelo dígito verificador e avisa, sem chamar a API.
+
+## Comece em um minuto
+
+Com o [uv](https://docs.astral.sh/uv/) e o Claude Code instalados, rode:
+
+```shell
+claude mcp add --scope user mcp-brasil -- uvx --from git+https://github.com/broyzz/mcp-brasil mcp-brasil-consultas
+```
+
+Abra o Claude Code e pergunte: *"Qual é o endereço do CEP 01001-000?"*. Não precisa de chave de API. Para o VS Code, veja [Instalação](#instalação).
 
 ## Problema
 
@@ -19,41 +56,31 @@ O CNPJ alfanumérico, emitido desde 2026, é aceito.
 
 ## Instalação
 
-Você precisa do [uv](https://docs.astral.sh/uv/). Nos comandos, troque `C:/caminho/mcp-brasil` pela pasta em que clonou o projeto.
+Você precisa do [uv](https://docs.astral.sh/uv/) e do Git. O uv baixa o Python 3.13 se for preciso. Não é preciso clonar o projeto.
 
 ### Claude Code
 
-Para usar em qualquer pasta:
-
-```powershell
-claude mcp add --scope user mcp-brasil -- uv run --directory C:/caminho/mcp-brasil python -m mcp_brasil.main
-```
-
-Confira com `claude mcp list` ou digite `/mcp` dentro do Claude Code: devem aparecer 4 ferramentas.
-
-Dentro da pasta deste projeto não é preciso instalar: o arquivo [.mcp.json](.mcp.json) já faz isso. O Claude Code pede sua aprovação na primeira vez.
+Use o comando de [Comece em um minuto](#comece-em-um-minuto). Confira com `claude mcp list` ou digite `/mcp` dentro do Claude Code: devem aparecer 4 ferramentas.
 
 ### VS Code
 
-Para usar em qualquer pasta:
-
-```powershell
-code --add-mcp '{"name":"mcp-brasil","command":"uv","args":["run","--directory","C:/caminho/mcp-brasil","python","-m","mcp_brasil.main"]}'
+```shell
+code --add-mcp '{"name":"mcp-brasil","command":"uvx","args":["--from","git+https://github.com/broyzz/mcp-brasil","mcp-brasil-consultas"]}'
 ```
 
-Depois abra o chat no modo agente e confira as 4 ferramentas no seletor de ferramentas. Dentro da pasta deste projeto, o arquivo [.vscode/mcp.json](.vscode/mcp.json) já configura o servidor.
+Depois abra o chat no modo agente e confira as 4 ferramentas no seletor de ferramentas.
 
-### Pelo pacote
+### A partir do código
 
-O pacote se chama `mcp-brasil-consultas`, porque `mcp-brasil` já é o nome de outro projeto no PyPI. **Ele ainda não foi publicado.** Para gerar e usar o pacote local:
-
-```powershell
-uv build
+```shell
+git clone https://github.com/broyzz/mcp-brasil.git
+cd mcp-brasil
+uv sync
 ```
 
-```powershell
-claude mcp add --scope user mcp-brasil -- uvx --from C:/caminho/mcp-brasil/dist/mcp_brasil_consultas-0.1.0-py3-none-any.whl mcp-brasil-consultas
-```
+Dentro da pasta do projeto, o Claude Code e o VS Code já encontram o servidor pelos arquivos [.mcp.json](.mcp.json) e [.vscode/mcp.json](.vscode/mcp.json). O Claude Code pede sua aprovação na primeira vez.
+
+O pacote se chama `mcp-brasil-consultas`, porque `mcp-brasil` já é o nome de outro projeto no PyPI. Ele ainda não foi publicado lá.
 
 ### Configuração opcional
 
@@ -104,7 +131,7 @@ Medido em 26/12/2026 na BrasilAPI real, com 5 consultas por ferramenta. É uma a
 
 ### Escolha da ferramenta pelo modelo
 
-**Ainda não executada:** falta a chave do Gemini. São [30 perguntas](avaliacao/perguntas.json), 7 delas sem necessidade de ferramenta, e a meta é acertar 27. As perguntas estão sem revisão humana.
+**Ainda não executada com um modelo real**, por isso não há números aqui. O avaliador está pronto e testado com respostas simuladas. São [30 perguntas](avaliacao/perguntas.json), 7 delas sem necessidade de ferramenta, e a meta é acertar 27. As perguntas estão sem revisão humana.
 
 ## Limitações
 
@@ -157,3 +184,9 @@ uv run pytest
 uv run ruff check .
 uv run mypy
 ```
+
+Os testes não usam a internet, e o CI roda no Linux e no Windows. Sugestões e correções são bem-vindas por issue ou pull request.
+
+## Licença
+
+[MIT](LICENSE). Os dados vêm da [BrasilAPI](https://github.com/BrasilAPI/BrasilAPI), que tem seus próprios termos de uso. Este projeto não tem vínculo com ela.
