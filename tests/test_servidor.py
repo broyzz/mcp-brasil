@@ -65,6 +65,7 @@ async def test_cnpj_invalido_nao_chama_a_api(criar_api: CriarApi) -> None:
     erro, texto, _ = await chamar(api, "consultar_cnpj", cnpj="00.000.000/0001-92")
     assert erro
     assert "dígitos verificadores não conferem" in texto
+    assert "não chegou a ser consultada" in texto
     assert api.chamadas == []
 
 

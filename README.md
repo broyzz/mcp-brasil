@@ -149,7 +149,7 @@ Se só um programa seu vai chamar a função, o tool calling direto é mais simp
 
 ## Desenvolvimento
 
-O passo a passo para testar está em [docs/como-testar.md](docs/como-testar.md).
+O passo a passo para testar está em [docs/como-testar.md](docs/como-testar.md), e a conferência de cada requisito em [docs/criterios-de-aceite.md](docs/criterios-de-aceite.md).
 
 ```powershell
 uv sync

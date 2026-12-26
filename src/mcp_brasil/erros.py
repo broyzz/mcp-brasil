@@ -8,6 +8,10 @@ class ErroConsulta(Exception):
 class EntradaInvalida(ErroConsulta):
     """O dado informado está errado. Nenhuma chamada externa foi feita."""
 
+    def __init__(self, motivo: str) -> None:
+        # Sem este aviso, o modelo pode dizer que foi a BrasilAPI que recusou.
+        super().__init__(f"{motivo} A BrasilAPI não chegou a ser consultada.")
+
 
 class NaoEncontrado(ErroConsulta):
     """A consulta funcionou, mas o dado não existe na fonte."""
