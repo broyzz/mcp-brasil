@@ -59,7 +59,7 @@ Fonte dos dados: BrasilAPI. O projeto Central de Atendimento poderá usar estas 
 - Tempo com e sem cache.
 
 ## Tarefas
-- [ ] **T1.** Exemplo de tool calling manual em um script, só para aprender.
+- [x] **T1.** Exemplo de tool calling manual em um script, só para aprender.
 - [ ] **T2.** Validação de CNPJ e CEP, com testes.
 - [ ] **T3.** Cliente da BrasilAPI, com tempo máximo e novas tentativas.
 - [ ] **T4.** Servidor MCP com uma ferramenta.

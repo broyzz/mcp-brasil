@@ -28,7 +28,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 testpaths = ["tests"]
 
 [tool.mypy]
-files = ["src"]
+files = ["src", "exemplos"]
 
 [dependency-groups]
 dev = [
