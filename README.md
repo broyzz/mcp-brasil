@@ -43,6 +43,18 @@ code --add-mcp '{"name":"mcp-brasil","command":"uv","args":["run","--directory",
 
 Depois abra o chat no modo agente e confira as 4 ferramentas no seletor de ferramentas. Dentro da pasta deste projeto, o arquivo [.vscode/mcp.json](.vscode/mcp.json) já configura o servidor.
 
+### Pelo pacote
+
+O pacote se chama `mcp-brasil-consultas`, porque `mcp-brasil` já é o nome de outro projeto no PyPI. **Ele ainda não foi publicado.** Para gerar e usar o pacote local:
+
+```powershell
+uv build
+```
+
+```powershell
+claude mcp add --scope user mcp-brasil -- uvx --from C:/caminho/mcp-brasil/dist/mcp_brasil_consultas-0.1.0-py3-none-any.whl mcp-brasil-consultas
+```
+
 ### Configuração opcional
 
 | Variável de ambiente | Padrão | Para que serve |
@@ -92,7 +104,7 @@ Medido em 26/12/2026 na BrasilAPI real, com 5 consultas por ferramenta. É uma a
 
 ### Escolha da ferramenta pelo modelo
 
-**Ainda não executada:** falta a chave do Gemini. São [30 perguntas](avaliacao/perguntas.json), 7 delas sem necessidade de ferramenta, e a meta é acertar 27. As perguntas foram escritas com ajuda de IA e estão sem revisão humana.
+**Ainda não executada:** falta a chave do Gemini. São [30 perguntas](avaliacao/perguntas.json), 7 delas sem necessidade de ferramenta, e a meta é acertar 27. As perguntas estão sem revisão humana.
 
 ## Limitações
 

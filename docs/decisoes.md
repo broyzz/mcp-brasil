@@ -58,3 +58,9 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **Chamar a ferramenta sem precisar conta como erro.** Há perguntas de conversa, uma sobre CPF e uma sem o número do CNPJ, em que o certo é perguntar.
 - **Falha do Gemini não vira erro do modelo.** O relatório fica marcado como incompleto e o comando termina com erro.
 - **Gemini por REST, sem SDK**, como na T1. O modelo é trocado por `GEMINI_MODEL`.
+
+## T9: pacote
+
+- **Nome `mcp-brasil-consultas`.** Em 26/12/2026, `mcp-brasil` já pertencia a outro projeto no PyPI, e este nome estava livre. O módulo Python continua `mcp_brasil`: o `uvx` isola cada pacote, mas instalar os dois projetos no mesmo ambiente daria conflito.
+- **O pacote fonte leva só a pasta `src`.** O padrão da ferramenta incluiria arquivos locais que não estão no Git.
+- **Sem licença definida.** Escolher a licença cabe ao autor e deve ser feito antes de publicar.

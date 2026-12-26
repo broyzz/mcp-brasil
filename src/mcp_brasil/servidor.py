@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, contextmanager
+from importlib.metadata import version
 from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
@@ -29,7 +30,11 @@ def criar_servidor(consultas: Consultas) -> MCPServer:
             await consultas.fechar()
 
     servidor = MCPServer(
-        "mcp-brasil", instructions=INSTRUCOES, lifespan=ciclo_de_vida, log_level=None
+        "mcp-brasil",
+        instructions=INSTRUCOES,
+        version=version("mcp-brasil-consultas"),
+        lifespan=ciclo_de_vida,
+        log_level=None,
     )
 
     @servidor.tool(title="Consultar CNPJ", annotations=SOMENTE_LEITURA)

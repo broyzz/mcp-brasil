@@ -600,7 +600,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mcp-brasil"
+name = "mcp-brasil-consultas"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

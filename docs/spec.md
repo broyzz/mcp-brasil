@@ -67,10 +67,10 @@ Fonte dos dados: BrasilAPI. O projeto Central de Atendimento poderá usar estas 
 - [x] **T6.** Cache.
 - [x] **T7.** Instalação no Claude Code e no VS Code.
 - [ ] **T8.** Avaliação e README.
-- [ ] **T9.** Pacote pronto para o PyPI (sem publicar).
+- [x] **T9.** Pacote pronto para o PyPI (sem publicar).
 
 ## Decisões tomadas
 - O cache vale 1 dia para CNPJ e 30 dias para os outros.
 - Pesquisar servidores parecidos e explicar o diferencial no README, sem exagerar.
-- Conferir se o nome está livre no PyPI. O pacote fica pronto, mas não é publicado.
+- O nome `mcp-brasil` já está ocupado no PyPI (conferido em 26/12/2026). O pacote se chama `mcp-brasil-consultas`, fica pronto, mas não é publicado. O servidor e as ferramentas mantêm os nomes.
 - A avaliação usa o Gemini, trocável por configuração.
