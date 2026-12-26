@@ -62,7 +62,7 @@ Fonte dos dados: BrasilAPI. O projeto Central de Atendimento poderá usar estas 
 - [x] **T1.** Exemplo de tool calling manual em um script, só para aprender.
 - [x] **T2.** Validação de CNPJ e CEP, com testes.
 - [x] **T3.** Cliente da BrasilAPI, com tempo máximo e novas tentativas.
-- [ ] **T4.** Servidor MCP com uma ferramenta.
+- [x] **T4.** Servidor MCP com uma ferramenta.
 - [ ] **T5.** As outras três ferramentas.
 - [ ] **T6.** Cache.
 - [ ] **T7.** Instalação no Claude Code e no VS Code.

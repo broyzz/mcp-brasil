@@ -21,3 +21,10 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **O tempo máximo de 10 segundos vale para a chamada inteira.** O `timeout` do httpx conta cada etapa em separado, então uma resposta a conta-gotas poderia passar disso.
 - **No máximo uma chamada por segundo.** Os [termos da BrasilAPI](https://github.com/BrasilAPI/BrasilAPI#termos-de-uso) pedem um volume parecido com o de uma pessoa e proíbem varreduras, mas não dão um número. O valor de 1 segundo é escolha nossa. O limite vale por processo.
 - **O `Retry-After` é respeitado até 10 segundos**, para o assistente não ficar parado.
+
+## T4: servidor MCP
+
+- **"Não encontrado" é uma resposta normal, com `encontrado: false`.** Só entrada inválida e falha do serviço voltam como erro do MCP. Assim o modelo não confunde um dado inexistente com um sistema fora do ar.
+- **Sócios, telefone e endereço da empresa são descartados.** A BrasilAPI devolve nomes de sócios, mas consultar pessoas físicas está fora do escopo.
+- **CPF removido da razão social.** A razão social de um MEI pode terminar com o CPF do titular.
+- **Configurações com o prefixo `MCP_BRASIL_`, lidas só do ambiente.** O servidor inicia na pasta em que o assistente estiver aberto, e um `.env` de outro projeto não pode interferir. O `.env` fica só para os scripts que usam o Gemini.
