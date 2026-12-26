@@ -5,7 +5,7 @@ import sys
 import pytest
 from mcp import Client, StdioServerParameters
 
-FERRAMENTAS = {"consultar_cnpj"}
+FERRAMENTAS = {"consultar_cnpj", "consultar_cep", "buscar_banco", "listar_feriados"}
 
 
 @pytest.mark.anyio

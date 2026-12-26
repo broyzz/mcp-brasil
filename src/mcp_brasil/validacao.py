@@ -1,11 +1,16 @@
 """Validação e formatação das entradas, sem acesso à internet."""
 
 import re
+import unicodedata
 
 from mcp_brasil.erros import EntradaInvalida
 
 PESOS_PRIMEIRO_DIGITO = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 PESOS_SEGUNDO_DIGITO = [6, *PESOS_PRIMEIRO_DIGITO]
+
+# Intervalo aceito pela BrasilAPI.
+PRIMEIRO_ANO = 1900
+ULTIMO_ANO = 2199
 
 
 def normalizar_cnpj(cnpj: str) -> str:
@@ -37,6 +42,33 @@ def normalizar_cep(cep: str) -> str:
             f"O CEP '{cep}' é inválido: ele deve ter 8 números. Confira o CEP com o usuário."
         )
     return limpo
+
+
+def normalizar_termo_de_banco(termo: str) -> str:
+    """Devolve o código com 3 números, ou o texto sem acentos e em minúsculas."""
+    limpo = simplificar_texto(termo)
+    if re.fullmatch(r"[0-9]{1,3}", limpo):
+        return limpo.zfill(3)
+    if len(limpo) < 2 or re.fullmatch(r"[0-9]+", limpo):
+        raise EntradaInvalida(
+            f"O termo '{termo}' é inválido: use o código do banco, com até 3 números, "
+            "ou pelo menos 2 letras do nome."
+        )
+    return limpo
+
+
+def simplificar_texto(texto: str) -> str:
+    """Tira acentos, maiúsculas e espaços repetidos, para comparar nomes."""
+    sem_acentos = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
+    return " ".join(sem_acentos.lower().split())
+
+
+def validar_ano(ano: int) -> int:
+    if not PRIMEIRO_ANO <= ano <= ULTIMO_ANO:
+        raise EntradaInvalida(
+            f"O ano {ano} é inválido: use um ano entre {PRIMEIRO_ANO} e {ULTIMO_ANO}."
+        )
+    return ano
 
 
 def _digitos_verificadores(base: str) -> str:

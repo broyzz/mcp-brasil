@@ -1,7 +1,13 @@
 import pytest
 
 from mcp_brasil.erros import EntradaInvalida
-from mcp_brasil.validacao import formatar_cnpj, normalizar_cep, normalizar_cnpj
+from mcp_brasil.validacao import (
+    formatar_cnpj,
+    normalizar_cep,
+    normalizar_cnpj,
+    normalizar_termo_de_banco,
+    validar_ano,
+)
 
 
 @pytest.mark.parametrize(
@@ -53,3 +59,24 @@ def test_aceita_cep_valido(entrada: str) -> None:
 def test_recusa_cep_invalido(entrada: str) -> None:
     with pytest.raises(EntradaInvalida, match="8 números"):
         normalizar_cep(entrada)
+
+
+@pytest.mark.parametrize(
+    ("entrada", "esperado"),
+    [("1", "001"), ("001", "001"), (" 260 ", "260"), ("ITAÚ", "itau"), ("C6", "c6")],
+)
+def test_aceita_termo_de_banco(entrada: str, esperado: str) -> None:
+    assert normalizar_termo_de_banco(entrada) == esperado
+
+
+@pytest.mark.parametrize("entrada", ["", " ", "a", "1234"])
+def test_recusa_termo_de_banco(entrada: str) -> None:
+    with pytest.raises(EntradaInvalida):
+        normalizar_termo_de_banco(entrada)
+
+
+def test_valida_ano() -> None:
+    assert [validar_ano(1900), validar_ano(2199)] == [1900, 2199]
+    for ano in (1899, 2200, 26, -1):
+        with pytest.raises(EntradaInvalida, match="entre 1900 e 2199"):
+            validar_ano(ano)

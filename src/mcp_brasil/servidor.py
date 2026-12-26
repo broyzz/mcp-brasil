@@ -11,7 +11,7 @@ from pydantic import Field
 
 from mcp_brasil.consultas import Consultas
 from mcp_brasil.erros import ErroConsulta
-from mcp_brasil.modelos import Empresa, Resposta
+from mcp_brasil.modelos import BancosEncontrados, Empresa, Endereco, FeriadosDoAno, Resposta
 
 INSTRUCOES = (
     "Consulta dados públicos brasileiros atualizados na BrasilAPI. "
@@ -49,6 +49,47 @@ def criar_servidor(consultas: Consultas) -> MCPServer:
         """
         with _explicar_erros():
             return await consultas.empresa(cnpj)
+
+    @servidor.tool(title="Consultar CEP", annotations=SOMENTE_LEITURA)
+    async def consultar_cep(
+        cep: Annotated[
+            str, Field(description="CEP com 8 números, com ou sem hífen. Exemplo: 01001-000")
+        ],
+    ) -> Resposta[Endereco]:
+        """Consulta o endereço de um CEP brasileiro.
+
+        Devolve rua, bairro, cidade e estado. Não descobre o CEP a partir de um endereço.
+        """
+        with _explicar_erros():
+            return await consultas.endereco(cep)
+
+    @servidor.tool(title="Buscar banco", annotations=SOMENTE_LEITURA)
+    async def buscar_banco(
+        termo: Annotated[
+            str,
+            Field(
+                description="Código do banco, como 001, ou parte do nome, como Bradesco. "
+                "Informe só o código ou só o nome."
+            ),
+        ],
+    ) -> Resposta[BancosEncontrados]:
+        """Busca bancos e instituições de pagamento do Brasil por código ou por parte do nome.
+
+        Devolve o código usado em transferências e o nome. Não consulta agências nem contas.
+        """
+        with _explicar_erros():
+            return await consultas.bancos(termo)
+
+    @servidor.tool(title="Listar feriados", annotations=SOMENTE_LEITURA)
+    async def listar_feriados(
+        ano: Annotated[int, Field(description="Ano com 4 números, de 1900 a 2199. Exemplo: 2026")],
+    ) -> Resposta[FeriadosDoAno]:
+        """Lista os feriados nacionais do Brasil em um ano, com data e dia da semana.
+
+        Não inclui feriados estaduais nem municipais.
+        """
+        with _explicar_erros():
+            return await consultas.feriados(ano)
 
     return servidor
 

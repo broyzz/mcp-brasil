@@ -28,3 +28,11 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **Sócios, telefone e endereço da empresa são descartados.** A BrasilAPI devolve nomes de sócios, mas consultar pessoas físicas está fora do escopo.
 - **CPF removido da razão social.** A razão social de um MEI pode terminar com o CPF do titular.
 - **Configurações com o prefixo `MCP_BRASIL_`, lidas só do ambiente.** O servidor inicia na pasta em que o assistente estiver aberto, e um `.env` de outro projeto não pode interferir. O `.env` fica só para os scripts que usam o Gemini.
+
+## T5: outras ferramentas
+
+- **A lista completa de bancos é baixada e filtrada aqui.** A BrasilAPI só busca por código exato. Com a lista, uma chamada atende a qualquer termo.
+- **Código com 3 números, como `001`.** A API devolve `1`, mas o código usado no país tem zeros à esquerda.
+- **A busca usa a razão social.** "Nubank" não aparece, porque o registro é "NU PAGAMENTOS". A mensagem avisa disso. Descartado: manter uma lista própria de marcas, que ficaria desatualizada.
+- **No máximo 10 bancos por resposta**, com o total informado, para não encher o contexto do modelo.
+- **Carnaval e Corpus Christi ficam na lista**, porque a BrasilAPI os marca como nacionais, mas a resposta avisa que costumam ser ponto facultativo.
