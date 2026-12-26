@@ -15,6 +15,7 @@ pytestmark = pytest.mark.anyio
 CriarApi = Callable[..., ApiFalsa]
 
 EMPRESA = {
+    "cnpj": "00000000000191",
     "razao_social": "BANCO DO BRASIL SA",
     "descricao_situacao_cadastral": "ATIVA",
     "cnae_fiscal_descricao": "Bancos múltiplos, com carteira comercial",

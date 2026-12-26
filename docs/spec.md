@@ -64,7 +64,7 @@ Fonte dos dados: BrasilAPI. O projeto Central de Atendimento poderá usar estas 
 - [x] **T3.** Cliente da BrasilAPI, com tempo máximo e novas tentativas.
 - [x] **T4.** Servidor MCP com uma ferramenta.
 - [x] **T5.** As outras três ferramentas.
-- [ ] **T6.** Cache.
+- [x] **T6.** Cache.
 - [ ] **T7.** Instalação no Claude Code e no VS Code.
 - [ ] **T8.** Avaliação e README.
 - [ ] **T9.** Pacote pronto para o PyPI (sem publicar).

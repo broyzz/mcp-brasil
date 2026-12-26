@@ -36,3 +36,10 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **A busca usa a razão social.** "Nubank" não aparece, porque o registro é "NU PAGAMENTOS". A mensagem avisa disso. Descartado: manter uma lista própria de marcas, que ficaria desatualizada.
 - **No máximo 10 bancos por resposta**, com o total informado, para não encher o contexto do modelo.
 - **Carnaval e Corpus Christi ficam na lista**, porque a BrasilAPI os marca como nacionais, mas a resposta avisa que costumam ser ponto facultativo.
+
+## T6: cache
+
+- **SQLite em disco, em `~/.cache/mcp-brasil`.** O assistente inicia e encerra o servidor junto com a sessão, então um cache em memória nunca chegaria a 30 dias. O SQLite já vem com o Python e aceita dois assistentes abertos ao mesmo tempo. Descartado: Redis, que exigiria instalar outro serviço.
+- **Só os campos devolvidos ao modelo são guardados.** Os nomes de sócios não vão para o disco.
+- **"Não encontrado" e falhas não são guardados.** O dado pode passar a existir, e uma falha não pode durar 30 dias.
+- **Problema no arquivo de cache não derruba a consulta.** Ele gera um aviso no log e a API é chamada.

@@ -44,6 +44,11 @@ def normalizar_cep(cep: str) -> str:
     return limpo
 
 
+def formatar_cep(cep: str) -> str:
+    """Aplica o hífen a um CEP já normalizado."""
+    return f"{cep[:5]}-{cep[5:]}"
+
+
 def normalizar_termo_de_banco(termo: str) -> str:
     """Devolve o código com 3 números, ou o texto sem acentos e em minúsculas."""
     limpo = simplificar_texto(termo)
