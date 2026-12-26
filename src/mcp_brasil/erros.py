@@ -7,3 +7,11 @@ class ErroConsulta(Exception):
 
 class EntradaInvalida(ErroConsulta):
     """O dado informado está errado. Nenhuma chamada externa foi feita."""
+
+
+class NaoEncontrado(ErroConsulta):
+    """A consulta funcionou, mas o dado não existe na fonte."""
+
+
+class ServicoIndisponivel(ErroConsulta):
+    """A BrasilAPI falhou mesmo depois das novas tentativas."""

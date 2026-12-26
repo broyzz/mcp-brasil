@@ -14,3 +14,10 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **CNPJ alfanumérico aceito.** A [regra oficial da Receita](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf) usa módulo 11 com o código ASCII menos 48; o exemplo dela (`12.ABC.345/01DE-35`) está nos testes. Em 26/12/2026 a BrasilAPI aceitou esse formato: respondeu "não encontrado" (404) para o exemplo, e não "inválido" (400). Não localizamos um CNPJ alfanumérico real para confirmar uma consulta com sucesso.
 - **CNPJ com todos os caracteres iguais é recusado.** `00000000000000` passa na conta dos dígitos, mas não é um CNPJ real.
 - **Só pontuação e espaços são removidos.** Qualquer outro caractere torna a entrada inválida, em vez de ser ignorado e virar outro número.
+
+## T3: cliente da BrasilAPI
+
+- **Nova tentativa só em erro temporário:** 5xx, 429, demora e queda de conexão. Um 404 ou 400 daria a mesma resposta de novo.
+- **O tempo máximo de 10 segundos vale para a chamada inteira.** O `timeout` do httpx conta cada etapa em separado, então uma resposta a conta-gotas poderia passar disso.
+- **No máximo uma chamada por segundo.** Os [termos da BrasilAPI](https://github.com/BrasilAPI/BrasilAPI#termos-de-uso) pedem um volume parecido com o de uma pessoa e proíbem varreduras, mas não dão um número. O valor de 1 segundo é escolha nossa. O limite vale por processo.
+- **O `Retry-After` é respeitado até 10 segundos**, para o assistente não ficar parado.
