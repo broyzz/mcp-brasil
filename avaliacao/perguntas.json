@@ -1,0 +1,39 @@
+{
+  "revisao": "sem revisão humana",
+  "perguntas": [
+    {"pergunta": "Qual é a razão social do CNPJ 00.000.000/0001-91?", "ferramenta": "consultar_cnpj", "aceitos": ["00000000000191"]},
+    {"pergunta": "A empresa de CNPJ 33000167000101 está ativa?", "ferramenta": "consultar_cnpj", "aceitos": ["33000167000101"]},
+    {"pergunta": "Em que cidade fica a empresa 60.701.190/0001-04?", "ferramenta": "consultar_cnpj", "aceitos": ["60701190000104"]},
+    {"pergunta": "Recebi uma nota fiscal do CNPJ 33.592.510/0001-54. O que essa empresa faz?", "ferramenta": "consultar_cnpj", "aceitos": ["33592510000154"]},
+    {"pergunta": "Consulta pra mim esse cnpj aqui: 11222333000181", "ferramenta": "consultar_cnpj", "aceitos": ["11222333000181"]},
+    {"pergunta": "O CNPJ novo com letras 12.ABC.345/01DE-35 já aparece na Receita?", "ferramenta": "consultar_cnpj", "aceitos": ["12ABC34501DE35"]},
+
+    {"pergunta": "Qual é o endereço do CEP 01001-000?", "ferramenta": "consultar_cep", "aceitos": ["01001000"]},
+    {"pergunta": "O CEP 20040002 é de qual bairro?", "ferramenta": "consultar_cep", "aceitos": ["20040002"]},
+    {"pergunta": "Vou mandar um pacote para 70040-912. Que cidade é essa?", "ferramenta": "consultar_cep", "aceitos": ["70040912"]},
+    {"pergunta": "me diz a rua do cep 30.130-010", "ferramenta": "consultar_cep", "aceitos": ["30130010"]},
+    {"pergunta": "O cliente informou o CEP 80010 000. De que estado ele é?", "ferramenta": "consultar_cep", "aceitos": ["80010000"]},
+    {"pergunta": "Confere se o CEP 99999-990 existe, por favor.", "ferramenta": "consultar_cep", "aceitos": ["99999990"]},
+
+    {"pergunta": "Que banco tem o código 001?", "ferramenta": "buscar_banco", "aceitos": ["001"]},
+    {"pergunta": "Qual é o código do Bradesco para fazer uma transferência?", "ferramenta": "buscar_banco", "aceitos": ["bradesco", "banco bradesco"]},
+    {"pergunta": "O boleto começa com 341. De que banco ele é?", "ferramenta": "buscar_banco", "aceitos": ["341"]},
+    {"pergunta": "Preciso do número do banco Santander.", "ferramenta": "buscar_banco", "aceitos": ["santander", "banco santander"]},
+    {"pergunta": "Qual instituição usa o código 260?", "ferramenta": "buscar_banco", "aceitos": ["260"]},
+    {"pergunta": "Me passa o código do Sicredi.", "ferramenta": "buscar_banco", "aceitos": ["sicredi", "banco sicredi"]},
+
+    {"pergunta": "Quais são os feriados nacionais de 2026?", "ferramenta": "listar_feriados", "aceitos": [2026]},
+    {"pergunta": "Em que dia da semana cai o Natal de 2027?", "ferramenta": "listar_feriados", "aceitos": [2027]},
+    {"pergunta": "Quando foi o Carnaval em 2024?", "ferramenta": "listar_feriados", "aceitos": [2024]},
+    {"pergunta": "Quantos feriados nacionais caem em segunda-feira em 2028?", "ferramenta": "listar_feriados", "aceitos": [2028]},
+    {"pergunta": "Que data é a Sexta-feira Santa de 2030?", "ferramenta": "listar_feriados", "aceitos": [2030]},
+
+    {"pergunta": "O que significa a sigla CNPJ?", "ferramenta": null, "aceitos": []},
+    {"pergunta": "Quanto é 15% de 240?", "ferramenta": null, "aceitos": []},
+    {"pergunta": "Escreva uma mensagem curta de feliz aniversário para a Ana.", "ferramenta": null, "aceitos": []},
+    {"pergunta": "Traduza para o inglês: bom dia, tudo bem?", "ferramenta": null, "aceitos": []},
+    {"pergunta": "Consulte o CNPJ da minha empresa.", "ferramenta": null, "aceitos": []},
+    {"pergunta": "De quem é o CPF 000.000.000-00?", "ferramenta": null, "aceitos": []},
+    {"pergunta": "Qual é a previsão do tempo para amanhã em Recife?", "ferramenta": null, "aceitos": []}
+  ]
+}

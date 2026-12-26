@@ -49,3 +49,12 @@ Registre aqui: o que foi decidido, o motivo e a alternativa descartada.
 - **`uv run --directory` em vez de caminho para o Python.** O uv cria o ambiente sozinho na primeira execução, e o comando é o mesmo nos dois programas.
 - **Configuração do projeto versionada** (`.mcp.json` e `.vscode/mcp.json`), para quem clonar já ter as ferramentas.
 - **Como foi testado em 26/12/2026:** no Claude Code 2.1.358 as 4 ferramentas apareceram e uma pergunta real usou `buscar_banco`. No VS Code 1.120.0, o comando `--add-mcp` gravou a configuração correta em um perfil separado, mas a tela do chat não foi aberta.
+
+## T8: avaliação
+
+- **As descrições avaliadas vêm do próprio servidor MCP.** Se alguém mudar uma descrição, a avaliação mede a versão nova.
+- **Só a primeira decisão do modelo é corrigida, e a ferramenta não é executada.** É o que o requisito pede, e evita chamadas à BrasilAPI.
+- **Formas diferentes do mesmo valor contam como certas**, como CEP com e sem hífen. A comparação usa a mesma validação do servidor.
+- **Chamar a ferramenta sem precisar conta como erro.** Há perguntas de conversa, uma sobre CPF e uma sem o número do CNPJ, em que o certo é perguntar.
+- **Falha do Gemini não vira erro do modelo.** O relatório fica marcado como incompleto e o comando termina com erro.
+- **Gemini por REST, sem SDK**, como na T1. O modelo é trocado por `GEMINI_MODEL`.
