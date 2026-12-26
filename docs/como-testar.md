@@ -72,7 +72,9 @@ Copy-Item .env.example .env
 uv run python -m avaliacao.avaliar
 ```
 
-**Esperado:** um relatório com os acertos por ferramenta, salvo em `avaliacao/resultados`. A meta é 27 de 30. Se alguma pergunta ficar sem resposta do Gemini, o relatório avisa que está incompleto; rode de novo. Se for por limite de uso (erro 429), coloque `GEMINI_SIMULTANEAS=1` no `.env`.
+**Esperado:** um relatório com os acertos por ferramenta, salvo em `avaliacao/resultados`. A meta é 27 de 30. As perguntas vão uma por vez, 10 por minuto, então leva pelo menos 3 minutos.
+
+O limite do nível gratuito varia por conta e aparece no [Google AI Studio](https://aistudio.google.com/rate-limit). O script espera e tenta de novo quando o limite por minuto estoura. Se ele parar antes do fim, por exemplo porque a cota do dia acabou, nenhum relatório é salvo e as respostas obtidas ficam guardadas: rode o mesmo comando depois para continuar. Para ir mais devagar, coloque `GEMINI_POR_MINUTO=5` no `.env`.
 
 Para trocar o modelo, mude `GEMINI_MODEL` no `.env`.
 

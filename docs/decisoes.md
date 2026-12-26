@@ -56,7 +56,10 @@ O que foi decidido em cada tarefa, o motivo e, quando houve, a alternativa desca
 - **Só a primeira decisão do modelo é corrigida, e a ferramenta não é executada.** É o que o requisito pede, e evita chamadas à BrasilAPI.
 - **Formas diferentes do mesmo valor contam como certas**, como CEP com e sem hífen. A comparação usa a mesma validação do servidor.
 - **Chamar a ferramenta sem precisar conta como erro.** Há perguntas de conversa, uma sobre CPF e uma sem o número do CNPJ, em que o certo é perguntar.
-- **Falha do Gemini não vira erro do modelo.** O relatório fica marcado como incompleto e o comando termina com erro.
+- **Falha do Gemini não vira erro do modelo.** O comando termina com erro e só salva o relatório quando todas as perguntas têm resposta. Uma resposta vazia ou interrompida também é falha: antes, ela contaria como acerto nas perguntas que não pedem ferramenta.
+- **Uma pergunta por vez, 10 por minuto, ajustável por `GEMINI_POR_MINUTO`.** A documentação não publica o limite gratuito dos modelos de texto, então o valor é escolha nossa. Descartado: enviar 5 ao mesmo tempo, que estoura o limite com facilidade.
+- **As respostas ficam guardadas até a avaliação terminar.** A cota diária pode ser menor que 30. O arquivo é local, fica fora do Git e só vale para o mesmo modelo e as mesmas descrições. Respostas erradas também são guardadas, porque repetir até acertar falsearia o resultado.
+- **Chave inválida, cota do dia esgotada ou serviço fora do ar param a avaliação na hora.** As perguntas seguintes falhariam pelo mesmo motivo. Os códigos seguem a [documentação de erros](https://aistudio.google.com/docs/api-errors).
 - **Gemini por REST, sem SDK**, como na T1. O modelo é trocado por `GEMINI_MODEL`.
 
 ## T9: pacote
